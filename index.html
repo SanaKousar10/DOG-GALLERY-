@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Dog Gallery</title>
+</head>
+<body>
+  <h1>Dog Gallery App</h1>
+  <button onclick="load()">Load Breeds</button>
+  <ul id="list"></ul>
+
+  <script>
+    function load(){
+      fetch('https://dog.ceo/api/breeds/list/all')
+      .then(res=>res.json())
+      .then(data=>{
+        const ul=document.getElementById('list');
+        ul.innerHTML='';
+        Object.keys(data.message).forEach(b=>{
+          let li=document.createElement('li');
+          li.innerText=b;
+          ul.appendChild(li);
+        })
+      })
+    }
+  </script>
+</body>
+</html>
